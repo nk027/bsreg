@@ -99,7 +99,7 @@ get_slx_class <- function(parent = NormalGamma) {
         # Metropolis-Hastings step for delta
         self$MH$SLX_delta$propose()
         self$MH$SLX_delta$acceptance(get_rss = get_rss)
-        self$MH$SLX_delta$finalize()
+        self$MH$SLX_delta$finalize_step()
         delta <- self$MH$SLX_delta$get_value # Assign and recompute
         if(abs(delta - private$SLX$delta) > 1e-12) {private$SLX$set_delta(delta)}
       }

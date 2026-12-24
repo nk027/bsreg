@@ -3,7 +3,7 @@
 #'
 #' This class provides basic functionality to build a hierarchical Bayesian model.
 #' The three public functions are (1) 'initialize' to provide settings at construction time, (2) 'setup' to provide
-#' additional settings and data, (3) 'finalize' to update the status and meta information after an iteration. The first
+#' additional settings and data, (3) 'finalize_step' to update the status and meta information after an iteration. The first
 #' two functions also call 'initialize' and 'setup' methods of descendants as well as the 'starting' methods to further
 #' allow layering setup processes.
 #'
@@ -57,7 +57,7 @@ Base <- R6Class("Base",
       self$sample_extra3()
 
       # Update status ---
-      self$finalize()
+      self$finalize_step()
 
       return(invisible(NULL))
     },
@@ -70,7 +70,7 @@ Base <- R6Class("Base",
     sample_extra2 = function() {NULL},
     sample_extra3 = function() {NULL},
 
-    finalize = function() {
+    finalize_step = function() {
 
       private$meta$iterations <- private$meta$iterations + 1L
 

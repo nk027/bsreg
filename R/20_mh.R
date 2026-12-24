@@ -46,7 +46,7 @@ MetropolisHastings <- R6Class("MetropolisHastings",
     sample = function(...) {
       self$propose(...)
       self$acceptance(...)
-      self$finalize(...)
+      self$finalize_step(...)
     },
 
     propose = function(location = private$value, scale = private$scale, ...) {
@@ -70,7 +70,7 @@ MetropolisHastings <- R6Class("MetropolisHastings",
       0
     },
 
-    finalize = function(...) {
+    finalize_step = function(...) {
       if(isTRUE(runif(1L) < private$probability)) {
         private$value <- private$proposal
         private$accepted <- private$accepted + 1L

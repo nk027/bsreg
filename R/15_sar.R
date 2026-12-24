@@ -119,7 +119,7 @@ get_sar_class <- function(parent = NormalGamma) {
       # Metropolis-Hastings step for lambda
       self$MH$SAR_lambda$propose()
       self$MH$SAR_lambda$acceptance(get_rss = get_rss, get_ldet = get_ldet)
-      self$MH$SAR_lambda$finalize()
+      self$MH$SAR_lambda$finalize_step()
       lambda <- self$MH$SAR_lambda$get_value # Assign and recompute
       if(abs(lambda - private$SAR$lambda) > 1e-12) {private$SAR$set_lambda(lambda)}
     }

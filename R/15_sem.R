@@ -123,7 +123,7 @@ get_sem_class <- function(parent = NormalGamma) {
       # Metropolis-Hastings step for lambda
       self$MH$SEM_lambda$propose()
       self$MH$SEM_lambda$acceptance(get_rss = get_rss, get_ldet = get_ldet)
-      self$MH$SEM_lambda$finalize()
+      self$MH$SEM_lambda$finalize_step()
       lambda <- self$MH$SEM_lambda$get_value # Assign and recompute
       private$SEM$set_lambda(lambda) # Do it always to accommodate changing X
     }
